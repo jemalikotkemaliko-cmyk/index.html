@@ -421,49 +421,7 @@ const EN=[['წერილი სანტას','Letter to Santa'],['და�
 ['კი! სათამაშო ყუთში უნდა ჩავდო!','Yes! I must pack a toy in a box!'],['მადლობა! ახლა ყუთი საწყობში წაიღე!','Thanks! Now take the box to the warehouse!'],['ჩავდოთ სათამაშო ყუთში','Put the toy in the box'],['დავკეტოთ ყუთი','Close the box'],
 ['კი! მატარებელი უნდა ავაწყოთ!','Yes! We must build a train!'],['მადლობა! ჩუ-ჩუ!','Thanks! Choo-choo!'],['ავაწყოთ მატარებელი','Build the train'],
 ['კი! საჩუქარი უნდა შევფუთოთ!','Yes! We must wrap a gift!'],['მადლობა! რა ლამაზია!','Thanks! So pretty!'],['შევფუთოთ საჩუქარი','Wrap the gift'],
-['🐻 სხეული','🐻 Body'],['🙂 თავი','🙂 Head'],['👂 ყურები','👂 Ears'],['🤲 ხელები','🤲 Arms'],['😊 სახე','😊 Face'],['🥚 კვერცხი','🥚 Egg'],['🥛 რძე','🥛 Milk'],['🌾 ფქანილი','🌾 Flour'],['🔥 ღუმელი','🔥 Oven'],['🥛 კრემი','🥛 Cream'],['🪄 გაასწორე','🪄 Smooth'],['🍒 ალუბალი','🍒 Cherry'],['🧻 ქაღალდი','🧻 Paper'],['🧸 სათამაშო','🧸 Toy'],['📝 ბარათი','📝 Card'],['📦 თავსახური','📦 Lid'],['🧢 თავსახური','🧢 Lid'],['🎀 ლენტი','🎀 Ribbon'],['🛞 ბორბლები','🛞 Wheels'],['🚂 ვაგონი','🚂 Wagon'],['🏠 კაბინა','🏠 Cab'],['🪟 ფანჯრები','🪟 Windows'],['☁️ კვამლი','☁️ Smoke'],['📦 ყუთი','📦 Box'],['🎁 ბანთი','🎁 Bow']
-].sort((a,b)=>b[0].length-a[0].length);
-function tr(s){if(lang!=='en'||typeof s!=='string')return s;for(const[k,v]of EN)if(s.includes(k))s=s.split(k).join(v);return s}
-const _f=ctx.fillText.bind(ctx),_s=ctx.strokeText.bind(ctx),_m=ctx.measureText.bind(ctx);
-ctx.fillText=(s,...a)=>_f(tr(s),...a);ctx.strokeText=(s,...a)=>_s(tr(s),...a);ctx.measureText=s=>_m(tr(s));
-function vb(p){if(vib&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}
-const TR=[
- {ka:'ჯინგლ ბელსი',en:'Jingle Bells',bpm:150,w:'triangle',s:'E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 E4:1 D4:1 D4:1 E4:1 D4:2 G4:2 R:2'},
- {ka:'გისურვებთ ბედნიერ შობას',en:'We Wish You a Merry Christmas',bpm:150,w:'triangle',s:'D4:1 G4:1 G4:.5 A4:.5 G4:.5 F#4:.5 E4:1 E4:1 E4:1 A4:1 A4:.5 B4:.5 A4:.5 G4:.5 F#4:1 D4:1 D4:1 B4:1 B4:.5 C5:.5 B4:.5 A4:.5 G4:1 E4:1 D4:.5 D4:.5 E4:1 A4:1 F#4:1 G4:3 R:2'},
- {ka:'ფიფქების ცეკვა (ორიგინალი)',en:'Snowflake Dance (original)',bpm:130,w:'sine',s:'E5:1 G5:1 C6:1 B5:1 G5:1 E5:1 D5:1 F5:1 A5:1 G5:1 E5:1 C5:1 E5:1 G5:1 C6:1 D6:1 C6:1 G5:1 A5:2 G5:2 R:2'},
- {ka:'ელფების მარში (ორიგინალი)',en:'Elf March (original)',bpm:160,w:'triangle',s:'C4:.5 E4:.5 G4:.5 E4:.5 C5:1 G4:1 A4:.5 C5:.5 A4:.5 F4:.5 G4:2 C4:.5 E4:.5 G4:.5 C5:.5 E5:1 C5:1 D5:.5 B4:.5 G4:.5 B4:.5 C5:2 R:1'},
- {ka:'ზამთრის ღამე (ორიგინალი)',en:'Winter Night (original)',bpm:90,w:'sine',s:'G4:2 C5:2 B4:1 A4:1 G4:2 E4:2 F4:2 A4:2 G4:4 R:1 D5:2 C5:2 B4:1 A4:1 G4:2 E4:2 C4:2 D4:2 C4:4 R:2'}];
-const nf=n=>{const m=/^([A-G])([#b]?)(\d)$/.exec(n),b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,(b+12*(+m[3]-4)-9)/12)};
-function stopMusic(){clearTimeout(mTimer);if(cur){cur.gain.value=0;cur.disconnect();cur=null}}
-function startMusic(){
- if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();mg=AC.createGain();mg.gain.value=.16;mg.connect(AC.destination)}
- AC.resume();stopMusic();if(!mOn)return;
- const T=TR[mi],spb=60/T.bpm;let tt=AC.currentTime+.08;cur=AC.createGain();cur.connect(mg);
- T.s.split(' ').forEach(n=>{const[nm,b]=n.split(':'),d=+b*spb;
-  if(nm!=='R'){const o=AC.createOscillator(),g=AC.createGain();o.type=T.w;o.frequency.value=nf(nm);
-   g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(.9,tt+.015);g.gain.exponentialRampToValueAtTime(.001,tt+d*.92);
-   o.connect(g);g.connect(cur);o.start(tt);o.stop(tt+d)}
-  tt+=d});
- mTimer=setTimeout(startMusic,(tt-AC.currentTime)*1000)}
-function refreshSet(){
- $('#vb').textContent=tr(vib?'ჩართულია':'გამორთულია');$('#mt').textContent=tr(mOn?'ჩართულია':'გამორთულია');
- $('#tn').textContent=TR[mi][lang];
- document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
- $('#vb').classList.toggle('on',!!vib);$('#mt').classList.toggle('on',!!mOn)}
-function applyLang(){
- document.documentElement.lang=lang;
- document.querySelectorAll('h1,.sub,#card h2,#card label,#card .btn,#again,#ovT,#ovP,#go,#sp [data-t]').forEach(e=>{if(!e.dataset.k)e.dataset.k=e.textContent;e.textContent=tr(e.dataset.k)});
- refreshSet()}
-$('#mn').onclick=()=>{const s=$('#sp');s.hidden=!s.hidden;$('#mn').setAttribute('aria-expanded',String(!s.hidden))};
-$('#sp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.l){lang=b.dataset.l;applyLang()}
- else if(b.id==='vb'){vib=vib?0:1;vb(40)}
- else if(b.id==='mt'){mOn=mOn?0:1;mOn?startMusic():stopMusic()}
- else if(b.id==='mp'||b.id==='mx'){mi=(mi+(b.id==='mx'?1:TR.length-1))%TR.length;if(mOn)startMusic()}
- refreshSet()});
-refreshSet();
-function draw(){
- ctx.setTransform(2,0,0,2,0,0);
+['🐻 სხეული','🐻 Body'],['🙂 თავი','🙂 Head'],['👂 ყურები','👂 Ears'],['🤲 ხელები','🤲 Arms'],['😊 სახე','😊 Face'],['🥚 კვერცხი','🥚 Egg'],['🥛 რძე','🥛 Milk'],['🌾 ფქანილი','🌾 Flour'],['🔥 ღუმელი','🔥 Oven'],['🥛 კრემი','🥛 Cream'],['🪄 გაასწორე','🪄 Smooth'],['🍒 ალუბალი','🍒 Cherry'],['🎁 ყუთი','🎁 Box'],['🧸 სათამაშო','🧸 Toy'],['📝 ბარათი','📝 Card'],['🎩 თავსახური','🎩 Lid'],['🧢 თავ  ctx.setTransform(2,0,0,2,0,0);
  if(st==='inside'||st==='give'||st==='done'){room(cs);return}
  let g=ctx.createLinearGradient(0,0,0,GY);g.addColorStop(0,'#0a1233');g.addColorStop(1,'#34519a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  stars.forEach(s=>{ctx.fillStyle='rgba(255,255,255,'+(.5+.5*Math.sin(t*2+s.p))+')';ctx.fillRect(s.x,s.y,s.r,s.r)});
