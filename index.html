@@ -1,1 +1,492 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>წერილი სანტას</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;700&family=Noto+Serif+Georgian:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#3e5aa8;--bg2:#1f2f68;--paper:#fffaf0;--ink:#4a2c17;--red:#d92b3a;--gold:#f5c542;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#16224d;--bg2:#070b1e;--paper:#f3ead2;--ink:#3a2412}}
+:root[data-theme="dark"]{--bg1:#16224d;--bg2:#070b1e;--paper:#f3ead2;--ink:#3a2412}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;height:100%;font-family:"Noto Sans Georgian",Sylfaen,system-ui,sans-serif;color:#fff;
+background:radial-gradient(2px 2px at 20px 30px,#fff9,transparent),radial-gradient(1.5px 1.5px at 90px 80px,#fff7,transparent),radial-gradient(1.5px 1.5px at 130px 20px,#fff6,transparent),linear-gradient(var(--bg1),var(--bg2));
+background-size:150px 110px,150px 110px,150px 110px,100% 100%;background-color:var(--bg2)}
+[hidden]{display:none!important}
+.screen{height:100%;overflow-y:auto}
+#letter{display:flex;flex-direction:column;align-items:center;padding:58px 16px 32px}
+h1{margin:6px 0 4px;font-size:clamp(28px,7vw,40px);text-align:center;line-height:1.2}
+.sub{margin:0 0 20px;text-align:center;opacity:.9;max-width:34em;line-height:1.5}
+#card{width:100%;max-width:520px;background:var(--paper);color:var(--ink);border-radius:6px;padding:22px 22px 24px;
+box-shadow:0 14px 40px #0008;transform:rotate(-.8deg);font-family:"Noto Serif Georgian",Georgia,serif;position:relative;border-top:8px solid var(--red)}
+#card h2{margin:0 0 14px;font-size:22px;font-weight:600}
+label{display:block;font-size:15px;margin:14px 0 4px;font-weight:600}
+input,textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);background:transparent;border:0;border-bottom:2px dashed #b99d6b;padding:6px 2px;outline:0;border-radius:0}
+textarea{min-height:176px;resize:vertical;line-height:32px;padding:0 2px;background:repeating-linear-gradient(transparent 0 31px,#d9c7a3 31px 32px);border-bottom:0}
+input:focus,textarea:focus{border-color:var(--red)}
+#err{color:#b3202f;min-height:22px;margin:10px 0 0;font-size:15px;font-weight:600}
+.btn{font:700 18px "Noto Sans Georgian",Sylfaen,sans-serif;color:#fff;background:linear-gradient(#ef4655,#c01f30);border:2px solid var(--gold);border-radius:999px;min-height:52px;padding:0 26px;cursor:pointer;box-shadow:0 4px 0 #7d1220}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #7d1220}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.alt{background:transparent;border-color:#fff8;box-shadow:none;font-weight:400}
+#card .btn{width:100%;margin-top:8px}
+#card.fly{animation:fly 1.1s ease-in forwards}
+@keyframes fly{30%{transform:scale(.55) rotate(-6deg);opacity:1}100%{transform:translateY(-120vh) scale(.12) rotate(24deg);opacity:0}}
+#game{display:flex;flex-direction:column}
+#wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:56px 8px 8px}
+#stage{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 10px 36px #000a;touch-action:none}
+#cv{width:100%;height:100%;display:block}
+#ask{position:absolute;left:0;right:0;bottom:12px;margin:0 auto;width:max-content;min-height:46px;font-size:16px;padding:0 20px}
+#ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:#0b153399}
+#ov[hidden]{display:none}
+.box{background:#0b1535ee;border:2px solid var(--gold);border-radius:18px;padding:22px 20px;text-align:center;max-width:330px}
+.box h3{margin:0 0 10px;font-size:22px;line-height:1.3}
+.box p{margin:0 0 16px;line-height:1.55;font-size:15px}
+.box .btn{display:block;width:100%;margin-top:10px}
+#mn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:30;width:44px;height:44px;border-radius:12px;border:2px solid var(--gold);background:#0b1535d9;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+#sp{position:fixed;top:calc(env(safe-area-inset-top,0px) + 62px);right:12px;z-index:30;width:min(310px,calc(100vw - 24px));background:#0b1535f5;border:2px solid var(--gold);border-radius:14px;padding:6px 14px;font-size:15px}
+.row{display:flex;align-items:center;gap:8px;margin:10px 0}.row span{flex:1}#tn{text-align:center}
+#sp button{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #fff6;background:#ffffff1a;color:#fff;font:inherit;cursor:pointer}
+#sp button.on{background:var(--red);border-color:var(--gold)}
+#mn:focus-visible,#sp button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#card.fly{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<button id='mn' aria-label='Settings' aria-expanded='false'>☰</button>
+<div id='sp' hidden>
+ <div class='row'><span data-t>🌐 ენა</span><button data-l='ka'>ქართ</button><button data-l='en'>EN</button></div>
+ <div class='row'><span data-t>📳 ვიბრაცია</span><button id='vb'></button></div>
+ <div class='row'><span data-t>🎵 მუსიკა</span><button id='mt'></button></div>
+ <div class='row'><button id='mp' aria-label='Previous'>◀</button><span id='tn'></span><button id='mx' aria-label='Next'>▶</button></div>
+</div>
+<main id="letter" class="screen">
+  <h1>🎅 წერილი სანტას</h1>
+  <p class="sub">დაწერე, რა გინდა ამ შობას, და გაუგზავნე წერილი ჩრდილოეთ პოლუსზე!</p>
+  <form id="card" novalidate>
+    <h2>ძვირფასო სანტა,</h2>
+    <label for="nm">ჩემი სახელია</label>
+    <input id="nm" maxlength="20" autocomplete="off">
+    <label for="tx">მინდა, საჩუქრად მივიღო</label>
+    <textarea id="tx" maxlength="600"></textarea>
+    <p id="err" role="alert"></p>
+    <button class="btn" type="submit">გაუგზავნე სანტას ✉️</button>
+  </form>
+</main>
 
+<section id="game" class="screen" hidden>
+  <div id="wrap">
+    <div id="stage">
+      <canvas id="cv" aria-label="თამაში: ელფი მარხილით"></canvas>
+      <button class="btn" id="ask" hidden>🙋 დახმარება გინდა?</button>
+      <div id="ov"><div class="box">
+        <h3 id="ovT"></h3><p id="ovP"></p>
+        <button class="btn" id="go"></button>
+        <button class="btn alt" id="again">✉️ ახალი წერილი</button>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<script>
+const $=s=>document.querySelector(s);
+const cv=$('#cv'),ctx=cv.getContext('2d');
+const W=400,H=640,GY=588,PW=58,GAP=205,PX=150,SC=.75,GOAL=8,SP=255,TOTAL=420+(GOAL-1)*SP+300-PX-60;
+cv.width=W*2;cv.height=H*2;
+const FONT='"Noto Sans Georgian",Sylfaen,system-ui,sans-serif';
+let st='ready',y=0,vy=0,pipes=[],score=0,best=0,t=0,off=0,on=false,last=0,name='',autoAt=0,nk=0,cs=0,wx=0,wph=0,face=1,mv=false,kL=false,kR=false,ptrX=null,tk=null,dn=[0,0,0,0,0],gifts=0,near=-1,carry=0,sk=0,rm=0,tapQ=null;
+try{best=+localStorage.getItem('santaBest')||0}catch(e){}
+
+/* candy-cane pattern */
+const pc=document.createElement('canvas');pc.width=pc.height=56;
+const pp=pc.getContext('2d');pp.scale(2,2);pp.fillStyle='#fff';pp.fillRect(0,0,28,28);pp.fillStyle='#d92b3a';
+pp.beginPath();pp.moveTo(14,0);pp.lineTo(28,0);pp.lineTo(0,28);pp.lineTo(0,14);pp.fill();
+pp.beginPath();pp.moveTo(28,14);pp.lineTo(28,28);pp.lineTo(14,28);pp.fill();
+const pat=ctx.createPattern(pc,'repeat');try{pat.setTransform(new DOMMatrix([.5,0,0,.5,0,0]))}catch(e){}
+
+const stars=Array.from({length:40},()=>({x:Math.random()*W,y:Math.random()*380,r:Math.random()*1.3+.4,p:Math.random()*6}));
+const flakes=Array.from({length:60},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+1,s:25+Math.random()*40,d:Math.random()*6}));
+
+function fit(){const a=$('#wrap'),s=Math.min((a.clientWidth-16)/W,(a.clientHeight-64)/H);
+ $('#stage').style.width=W*s+'px';$('#stage').style.height=H*s+'px'}
+addEventListener('resize',fit);
+
+/* ---------- letter ---------- */
+$('#card').addEventListener('submit',e=>{
+ e.preventDefault();
+ const n=$('#nm').value.trim(),m=$('#tx').value.trim();
+ if(!n||!m){$('#err').textContent=tr('ჩაწერე სახელი და რა გინდა, მერე გააგზავნე.');return}
+ $('#err').textContent='';name=n;if(mOn)startMusic();
+ $('#card').classList.add('fly');
+ setTimeout(()=>{$('#letter').hidden=true;$('#game').hidden=false;fit();reset();
+  $('#ov').hidden=true;autoAt=t+2.4;
+  on=true;last=performance.now();requestAnimationFrame(loop)},1100);
+});
+$('#again').onclick=()=>{on=false;$('#game').hidden=true;$('#letter').hidden=false;
+ $('#card').classList.remove('fly');$('#nm').value='';$('#tx').value='';$('#nm').focus()};
+$('#go').onclick=()=>{$('#ov').hidden=true;reset()};
+$('#ask').onclick=()=>{if(near<0||tk)return;$('#ask').hidden=true;if(near===9){carry=0;dn[2]=1;gifts++;sk=1.2}else tk={i:near,ph:0,t:0,n:0,p:0,s:0,dn:[],bad:-1,bt:0}};
+
+function showOv(h,p,b,again){const sv=(i,v)=>{const e=$(i);e.dataset.k=v;e.textContent=tr(v)};sv('#ovT',h);sv('#ovP',p);sv('#go',b);$('#again').hidden=!again;$('#ov').hidden=false}
+function reset(){autoAt=0;st='ready';y=H/2-40;vy=0;pipes=[];score=0;nk=0;off=0}
+function flap(){if(!on||!$('#ov').hidden)return;if(st==='ready'||st==='play')vb(8);if(st==='ready'){st='play';autoAt=0}if(st==='play')vy=-420}
+$('#stage').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;flap()});
+const stg=$('#stage'),lx=e=>{const r=stg.getBoundingClientRect();return(e.clientX-r.left)/r.width*W};
+stg.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;if(tk&&tk.ph===2){const r=stg.getBoundingClientRect();tapQ={x:lx(e),y:(e.clientY-r.top)/r.height*H};return}ptrX=lx(e)});
+stg.addEventListener('pointermove',e=>{if(ptrX!==null)ptrX=lx(e)});
+['pointerup','pointercancel','pointerleave'].forEach(n=>stg.addEventListener(n,()=>{ptrX=null}));
+addEventListener('keyup',e=>{if(e.code==='ArrowRight'||e.code==='KeyD')kR=false;if(e.code==='ArrowLeft'||e.code==='KeyA')kL=false});
+addEventListener('keydown',e=>{if(on&&st==='inside'){if(e.code==='ArrowRight'||e.code==='KeyD'){kR=true;e.preventDefault()}if(e.code==='ArrowLeft'||e.code==='KeyA'){kL=true;e.preventDefault()}}if(['Space','ArrowUp','KeyW'].includes(e.code)&&on&&$('#ov').hidden){e.preventDefault();flap()}});
+
+function die(){
+ st='over';vb(220);
+ const km=Math.ceil(Math.max(0,TOTAL-off)/100);
+ setTimeout(()=>showOv('ოუ! შეჯახება 💥','სანტას ქარხანამდე ჯერ კიდევ '+km+' კმ დაგრჩა. სცადე თავიდან!','კიდევ ერთხელ',true),750)}
+
+/* ---------- loop ---------- */
+function loop(now){
+ if(!on)return;
+ const dt=Math.min(.033,(now-last)/1000);last=now;t+=dt;
+ if(st==='ready'){y=H/2-40+Math.sin(t*4)*7;if(autoAt&&t>autoAt){autoAt=0;st='play';vy=-420}}
+ if(st==='win')y+=(GY-14-y)*Math.min(1,dt*3);
+ if(st==='play'||st==='over'){
+  vy+=1400*dt;y+=vy*dt;
+  if(y<20){y=20;if(vy<0)vy=0}
+  if(st==='over'&&y>GY-16){y=GY-16;vy=0}
+ }
+ if(st==='play'){
+  off+=150*dt;if(off>=TOTAL){off=TOTAL;vy=0;st='win';cs=0}
+  pipes.forEach(p=>p.x=420+p.k*SP-off);
+  while(nk<GOAL&&off>=nk*SP){pipes.push({k:nk,x:420+nk*SP-off,gy:170+Math.random()*(GY-340),pass:false});nk++}
+  if(pipes.length&&pipes[0].x<-PW-10)pipes.shift();
+  const L=PX-44*SC*1.2,R=PX+52*SC*1.2,T=y-19,B=y+14;
+  for(const p of pipes){
+   if(!p.pass&&p.x+PW<PX){p.pass=true;score++}
+   if(R>p.x&&L<p.x+PW&&(T<p.gy-GAP/2||B>p.gy+GAP/2)){die();break}
+  }
+  if(st==='play'&&B>GY)die();
+ }
+ if(st==='win'||st==='inside'||st==='give'||st==='done')cs+=dt;
+ if(st==='win'&&cs>4.4){st='inside';cs=0;wx=120;face=1;mv=false;dn=[0,0,0,0,0];gifts=0;tk=null;carry=0;sk=0;rm=0}
+ if(st==='inside'){
+  if(tk){tk.t+=dt;
+   if(tk.ph===0&&tk.t>1.5){tk.ph=1;tk.t=0}
+   else if(tk.ph===1&&tk.t>2.2){tk.ph=5;tk.t=0;tk.n=0;tk.dn=[];tk.dd=0}
+   else if(tk.ph===2){tk.p=Math.max(0,tk.p-dt*8);tk.bt-=dt;
+    if(tapQ){const q=tapQ,S0=TK[tk.i].st[tk.s];tapQ=null;S0.sh.forEach((o,k)=>{const x=52+(k%3)*100,y=304+Math.floor(k/3)*52;if(!tk.dn[k]&&q.x>=x&&q.x<=x+96&&q.y>=y&&q.y<=y+44){if(o===tk.n){tk.dn[k]=1;tk.n++;tk.p=1;vb(25)}else{tk.bad=k;tk.bt=.5;vb([40,30,40])}}})}{const A=TK[tk.i].st;if(tk.n>=A[tk.s].it.length){if(tk.s<A.length-1){tk.s++;tk.n=0;tk.dn=[];tk.ph=4;tk.t=0}else{tk.ph=3;tk.t=0}}}}
+   else if(tk.ph===4&&tk.t>1){tk.ph=5;tk.t=0;tk.n=0;tk.dn=[];tk.dd=0}
+   else if(tk.ph===5){tk.dd+=dt;tk.p=Math.max(0,tk.p-dt*8);const S0=TK[tk.i].st[tk.s],L0=S0.it.length;
+    if(tk.n<L0&&tk.dd>1.1){tk.dn[S0.sh.indexOf(tk.n)]=1;tk.n++;tk.p=1;tk.dd=0}
+    else if(tk.n>=L0&&tk.dd>1.3){tk.ph=2;tk.t=0;tk.n=0;tk.dn=[];tk.bad=-1}}
+   else if(tk.ph===3&&tk.t>2){if(tk.i===2)carry=1;else{dn[tk.i]=1;gifts++}tk=null}}
+  near=-1;if(sk>0)sk-=dt;if(!tk){if(carry){if(rm===1&&wx<140)near=9}else if(rm===0){let b=30;for(let i=0;i<5;i++){const dd=Math.abs(wx-WE[i]);if(!dn[i]&&dd<b){b=dd;near=i}}}}
+  {const L=near===9?'📦 ჩადე ტომარაში':'🙋 დახმარება გინდა?',a=$('#ask');if(a.textContent!==tr(L))a.textContent=tr(L);a.hidden=near<0}
+  let d=(kR?1:0)-(kL?1:0);if(tk)d=0;else if(!d&&ptrX!==null)d=ptrX>wx+10?1:ptrX<wx-10?-1:0;
+  mv=d!==0&&cs>.5;if(mv){face=d;wph+=dt*12;wx=Math.max(14,Math.min(rm?388:carry?288:296,wx+d*95*dt));if(rm===0&&wx<=16){rm=1;wx=370}else if(rm===1&&wx>=388){rm=0;wx=34}}
+  if(rm===0&&wx>=296&&!tk&&!carry){st='give';cs=0;mv=false;ptrX=null;$('#ask').hidden=true}}
+ if(st==='give'&&cs>2.6){st='done';vb([120,60,120,60,260]);showOv('გილოცავ, '+name+'! 🎉','შენი წერილი წარმატებით მივიდა სანტასთან! ელფი მადლობას გიხდის, რომ დაეხმარე წერილის მიტანაში. 🎅🎁','კიდევ ერთხელ ფრენა',false)}
+ draw();requestAnimationFrame(loop)
+}
+
+/* ---------- drawing ---------- */
+function ell(x,yy,a,b,c){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,yy,a,b,0,0,7);ctx.fill()}
+function env(x,yy,w,h,r){ctx.save();ctx.translate(x,yy);ctx.rotate(r);ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);
+ ctx.strokeStyle='#b8a98a';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(w/2,h*.55);ctx.lineTo(w,0);ctx.stroke();
+ ell(w/2,h*.55,1.8,1.8,'#d92b3a');ctx.restore()}
+function deer(x,yy,ph,nose){
+ ctx.strokeStyle='#6b3f1d';ctx.lineWidth=3;ctx.lineCap='round';const s=Math.sin(ph)*5;
+ ctx.beginPath();ctx.moveTo(x-7,yy+5);ctx.lineTo(x-7+s,yy+15);ctx.moveTo(x+7,yy+5);ctx.lineTo(x+7-s,yy+15);ctx.stroke();
+ ell(x,yy,14,8,'#9a6535');ell(x+13,yy-8,6.5,5.5,'#9a6535');
+ ctx.strokeStyle='#e8d5a8';ctx.lineWidth=2;ctx.beginPath();
+ ctx.moveTo(x+11,yy-12);ctx.lineTo(x+8,yy-23);ctx.moveTo(x+9,yy-18);ctx.lineTo(x+4,yy-20);
+ ctx.moveTo(x+15,yy-12);ctx.lineTo(x+16,yy-23);ctx.moveTo(x+16,yy-18);ctx.lineTo(x+21,yy-21);ctx.stroke();
+ ell(x+15,yy-9.5,1.3,1.3,'#222');
+ if(nose){const g=ctx.createRadialGradient(x+19.5,yy-6,0,x+19.5,yy-6,9);g.addColorStop(0,'#ff4d4dcc');g.addColorStop(1,'#ff4d4d00');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x+19.5,yy-6,9,0,7);ctx.fill();ell(x+19.5,yy-6,3,3,'#ff2d2d')}
+ else ell(x+19.5,yy-6,2.3,2.3,'#2b1a0e')}
+function team(x,yy,ang,un){
+ ctx.save();ctx.translate(x,yy);ctx.rotate(ang);ctx.scale(SC*1.2,SC*1.2);
+ const ph=t*14,fl=Math.sin(t*9)*2;
+ ctx.strokeStyle='#f5c542';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-2,2);ctx.lineTo(14,0);ctx.moveTo(30,0);ctx.lineTo(40,0);ctx.stroke();
+ deer(52,0,ph+1.5,true);deer(24,2,ph,false);
+ /* sleigh */
+ ctx.fillStyle='#d92b3a';ctx.beginPath();ctx.moveTo(-50,-4);ctx.lineTo(-4,-4);ctx.quadraticCurveTo(2,8,-12,10);ctx.lineTo(-46,10);ctx.quadraticCurveTo(-56,8,-50,-4);ctx.fill();
+ ctx.strokeStyle='#f5c542';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-54,16);ctx.lineTo(-8,16);ctx.quadraticCurveTo(4,15,2,6);
+ ctx.moveTo(-40,10);ctx.lineTo(-40,16);ctx.moveTo(-18,10);ctx.lineTo(-18,16);ctx.stroke();
+ if(!un){/* elf */
+ ctx.fillStyle='#2f9e44';ctx.beginPath();ctx.moveTo(-36,-4);ctx.lineTo(-20,-4);ctx.lineTo(-28,-20);ctx.fill();
+ ell(-28,-23,5.5,5.5,'#ffd7b5');ell(-26.5,-23.5,.9,.9,'#222');ell(-30.5,-23.5,.9,.9,'#222');
+ ctx.fillStyle='#d92b3a';ctx.beginPath();ctx.moveTo(-34,-26);ctx.lineTo(-22,-26);ctx.quadraticCurveTo(-24,-38,-38+fl,-38);ctx.quadraticCurveTo(-30,-34,-34,-26);ctx.fill();
+ ell(-38+fl,-38,2.2,2.2,'#f5c542');
+ /* letters */
+ env(-48,-12,15,11,-.2);env(-33,-10,15,11,.12);env(-19,-12,15,11,-.1);env(-40,-18,14,10,.25)}
+ ctx.restore()}
+function pipe(x,y0,y1,capY){
+ ctx.save();ctx.translate(x,0);ctx.fillStyle=pat;ctx.fillRect(0,y0,PW,y1-y0);
+ ctx.strokeStyle='#00000030';ctx.lineWidth=2;ctx.strokeRect(1,y0,PW-2,y1-y0);
+ ctx.fillStyle='#f5c542';ctx.fillRect(-4,capY,PW+8,16);ctx.strokeRect(-4,capY,PW+8,16);ctx.restore()}
+function txt(s,x,yy,size){ctx.font='700 '+size+'px '+FONT;ctx.textAlign='center';ctx.lineWidth=6;ctx.strokeStyle='#0b1535';ctx.lineJoin='round';
+ ctx.strokeText(s,x,yy);ctx.fillStyle='#fff';ctx.fillText(s,x,yy)}
+function factory(x){
+ if(x>W+10)return;
+ ctx.save();ctx.translate(x,GY);
+ ctx.fillStyle='#8a2b2b';ctx.fillRect(0,-110,180,110);
+ ctx.fillStyle='#6b1f1f';ctx.fillRect(140,-168,22,50);ctx.fillStyle='#fff';ctx.fillRect(136,-174,30,8);
+ ctx.beginPath();ctx.moveTo(-10,-110);ctx.lineTo(90,-170);ctx.lineTo(190,-110);ctx.fill();
+ ell(151+Math.sin(t*2)*4,-186,8,6,'#ffffffaa');ell(156+Math.sin(t*2+1)*5,-204,11,8,'#ffffff66');
+ ctx.fillStyle='#ffd966';ctx.fillRect(16,-86,30,24);ctx.fillRect(134,-86,30,24);
+ ctx.fillStyle='#4a2c17';ctx.fillRect(72,-56,36,56);ell(102,-28,2,2,'#f5c542');
+ ctx.fillStyle='#f5c542';ctx.fillRect(40,-106,100,16);
+ ctx.font='700 11px '+FONT;ctx.textAlign='center';ctx.fillStyle='#4a2c17';ctx.fillText('სანტას ქარხანა',90,-94);
+ for(let i=0;i<7;i++){ctx.fillStyle=['#ff4d4d','#ffd966','#4dff88','#4dc3ff'][(i+Math.floor(t*3))%4];
+  ctx.beginPath();ctx.arc(-10+100*i/6,-110-60*i/6,3,0,7);ctx.fill();ctx.beginPath();ctx.arc(190-100*i/6,-110-60*i/6,3,0,7);ctx.fill()}
+ ctx.font='22px sans-serif';ctx.fillText('⭐',90,-172);
+ ctx.restore()}
+function hud(){
+ const p=Math.min(1,off/TOTAL),km=Math.ceil((TOTAL-off)/100);
+ ctx.fillStyle='#0b1535cc';ctx.beginPath();ctx.roundRect(14,12,W-28,62,14);ctx.fill();
+ ctx.strokeStyle='#f5c542';ctx.lineWidth=2;ctx.stroke();
+ ctx.font='700 15px '+FONT;ctx.textAlign='center';ctx.fillStyle='#fff';
+ ctx.fillText(st==='win'?'სანტას ქარხანაში ხარ! 🎉':'სანტას ქარხანამდე დარჩა: '+km+' კმ',W/2,36);
+ ctx.fillStyle='#ffffff30';ctx.beginPath();ctx.roundRect(34,50,300,10,5);ctx.fill();
+ ctx.fillStyle='#d92b3a';ctx.beginPath();ctx.roundRect(34,50,Math.max(10,300*p),10,5);ctx.fill();
+ ctx.font='18px sans-serif';ctx.fillText('🛷',34+300*p,64);ctx.fillText('🏭',356,62)}
+function elf(x,yb,s,col,ph,mode,hat){
+ ctx.save();ctx.translate(x,yb);ctx.scale(s,s);ctx.lineCap='round';
+ const sw=Math.sin(ph),fl=Math.sin(t*6)*2,lw=mode==='walk'?sw*6:0;
+ ctx.strokeStyle='#8a2b2b';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-4,-12);ctx.lineTo(-4+lw,0);ctx.moveTo(4,-12);ctx.lineTo(4-lw,0);ctx.stroke();
+ ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(-9,-12);ctx.lineTo(9,-12);ctx.lineTo(5,-34);ctx.lineTo(-5,-34);ctx.fill();
+ ctx.fillStyle='#f5c542';ctx.fillRect(-8,-22,16,3);
+ ell(0,-41,7,7,'#ffd7b5');ell(-7.5,-41,2,3,'#ffd7b5');ell(7.5,-41,2,3,'#ffd7b5');ell(2.5,-41,1,1,'#222');ell(-2.5,-41,1,1,'#222');
+ ctx.fillStyle=hat||'#d92b3a';ctx.beginPath();ctx.moveTo(-8,-45);ctx.lineTo(8,-45);ctx.quadraticCurveTo(6,-58,-14+fl,-58);ctx.quadraticCurveTo(-6,-52,-8,-45);ctx.fill();
+ ell(-14+fl,-58,2.4,2.4,'#f5c542');
+ ctx.strokeStyle=col;ctx.lineWidth=4;ctx.beginPath();
+ if(mode==='walk'||mode==='hold'){ctx.moveTo(-5,-31);ctx.lineTo(8,-27);ctx.moveTo(5,-31);ctx.lineTo(10,-26)}
+ else if(mode==='work'){ctx.moveTo(-5,-31);ctx.lineTo(-9,-22);ctx.moveTo(5,-31);ctx.lineTo(12,-30+sw*8)}
+ else{ctx.moveTo(-5,-31);ctx.lineTo(-9,-22);ctx.moveTo(5,-31);ctx.lineTo(9,-22)}
+ ctx.stroke();
+ if(mode==='walk'||mode==='hold'){env(4,-38,16,11,-.15);env(6,-34,16,11,.1)}
+ if(mode==='work'){ctx.strokeStyle='#8b5a2b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(12,-30+sw*8);ctx.lineTo(12,-42+sw*8);ctx.stroke();ctx.fillStyle='#888';ctx.fillRect(8,-45+sw*8,9,5)}
+ ctx.restore()}
+function santa(x,yb,s){
+ ctx.save();ctx.translate(x,yb);ctx.scale(s,s);ctx.lineCap='round';
+ ctx.fillStyle='#222';ctx.fillRect(-14,-6,12,8);ctx.fillRect(2,-6,12,8);
+ ctx.fillStyle='#b3202f';ctx.fillRect(-14,-24,28,19);
+ ctx.fillStyle='#d92b3a';ctx.beginPath();ctx.moveTo(-22,-20);ctx.lineTo(22,-20);ctx.lineTo(16,-68);ctx.lineTo(-16,-68);ctx.fill();
+ ctx.fillStyle='#fff';ctx.fillRect(-22,-24,44,6);ctx.fillRect(-3,-66,6,46);
+ ctx.fillStyle='#222';ctx.fillRect(-20,-44,40,6);ctx.fillStyle='#f5c542';ctx.fillRect(-4,-45,8,8);
+ const w=Math.sin(t*5)*5;
+ ctx.strokeStyle='#d92b3a';ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(-14,-62);ctx.lineTo(-24,-46);ctx.moveTo(14,-62);ctx.lineTo(28+w,-82);ctx.stroke();
+ ell(-24,-44,5,5,'#fff');ell(28+w,-84,5,5,'#fff');
+ ell(0,-78,12,12,'#ffd7b5');ell(-6,-76,3,2,'#f4a6a6');ell(6,-76,3,2,'#f4a6a6');
+ ell(0,-68,14,11,'#fff');ell(0,-76,9,3.5,'#fff');ell(0,-79,2.4,2,'#f0a0a0');ell(-4.5,-83,1.3,1.3,'#222');ell(4.5,-83,1.3,1.3,'#222');
+ ctx.fillStyle='#d92b3a';ctx.beginPath();ctx.moveTo(-13,-87);ctx.lineTo(13,-87);ctx.quadraticCurveTo(10,-104,16,-108);ctx.quadraticCurveTo(-4,-110,-13,-87);ctx.fill();
+ ctx.fillStyle='#fff';ctx.fillRect(-14,-90,28,6);ell(16,-108,4.5,4.5,'#fff');
+ ctx.restore()}
+function room(c){
+ if(rm===1){wroom(c);return}
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#7b4b2a');g.addColorStop(1,'#4a2c18');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='#00000022';ctx.lineWidth=2;for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,470);ctx.stroke()}
+ ctx.fillStyle='#1b2d63';ctx.fillRect(140,100,120,130);
+ for(let i=0;i<10;i++)ell(144+(i*37+t*20)%112,104+(i*53+t*30)%122,1.5,1.5,'#fff');
+ ctx.strokeStyle='#d9a066';ctx.lineWidth=6;ctx.strokeRect(140,100,120,130);ctx.beginPath();ctx.moveTo(200,100);ctx.lineTo(200,230);ctx.moveTo(140,165);ctx.lineTo(260,165);ctx.stroke();
+ ctx.fillStyle='#f5c542';ctx.fillRect(100,52,200,28);ctx.fillStyle='#4a2c17';ctx.font='700 16px '+FONT;ctx.textAlign='center';ctx.fillText('სანტას სახელოსნო',200,72);
+ ctx.strokeStyle='#2f9e44';ctx.lineWidth=5;ctx.beginPath();for(let x=0;x<=W;x+=10){const yy=24+Math.sin(x/32)*8;x?ctx.lineTo(x,yy):ctx.moveTo(x,yy)}ctx.stroke();
+ for(let x=10;x<W;x+=34)ell(x,32+Math.sin(x/32)*8,4,4,['#ff4d4d','#ffd966','#4dff88','#4dc3ff'][(Math.floor(x/34)+Math.floor(t*3))%4]);
+ ctx.fillStyle='#3b2616';ctx.fillRect(0,470,W,H-470);ctx.strokeStyle='#00000040';ctx.lineWidth=2;for(let y=500;y<H;y+=36){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ [[128,'#e67e22','#3b82c4'],[232,'#e84393','#2f9e44']].forEach(([x,col,hat],i)=>{
+  elf(x,468,.9,col,t*9+i*3,'work',hat);
+  ctx.fillStyle='#a9743f';ctx.fillRect(x-36,466,72,8);ctx.fillStyle='#7d5229';ctx.fillRect(x-32,474,5,26);ctx.fillRect(x+27,474,5,26);
+  if(dn[i+3]){ctx.font='20px sans-serif';ctx.textAlign='center';ctx.fillText('✅',x,400)}
+ });
+ [[62,'#2f9e44','#d92b3a'],[170,'#3b82c4','#f5c542'],[270,'#9b59b6','#2f9e44']].forEach(([x,col,hat],i)=>{
+  elf(x+14,508,1.1,col,t*9+i*2,'work',hat);
+  ctx.fillStyle='#a9743f';ctx.fillRect(x-38,506,76,10);ctx.fillStyle='#7d5229';ctx.fillRect(x-34,516,6,36);ctx.fillRect(x+28,516,6,36);
+  if(i===0){ell(x-14,498,9,8,'#a8743d');ell(x-14,486,6,6,'#a8743d');ell(x-19,481,2.5,2.5,'#a8743d');ell(x-9,481,2.5,2.5,'#a8743d')}
+  if(i===1){ctx.fillStyle='#d92b3a';ctx.fillRect(x-30,494,22,12);ctx.fillRect(x-14,486,8,8);ell(x-26,507,3,3,'#222');ell(x-14,507,3,3,'#222')}
+  if(i===2){ctx.fillStyle='#3b82c4';ctx.fillRect(x-30,490,24,16);ctx.fillStyle='#f5c542';ctx.fillRect(x-20,490,4,16)}
+  if(dn[i]){ctx.font='20px sans-serif';ctx.textAlign='center';ctx.fillText('✅',x+14,430)}
+ });
+ if(0){ctx.fillStyle='#9b6a3a';ctx.fillRect(0,556,26,32);ctx.fillRect(3,528,20,28);ctx.strokeStyle='#5d3b1c';ctx.lineWidth=2;ctx.strokeRect(0,556,26,32);ctx.strokeRect(3,528,20,28);
+ if(sk>0){const by=500+(1-sk/1.2)*48;ctx.fillStyle='#3b82c4';ctx.fillRect(33,by,26,22);ctx.fillStyle='#f5c542';ctx.fillRect(44,by,4,22)}
+ ell(46,568,17,21,'#c0392b');ell(46,548,10,5,'#a82e22');ctx.fillStyle='#f5c542';ctx.fillRect(41,549,10,4);
+ ctx.font='700 12px '+FONT;ctx.textAlign='center';ctx.fillStyle='#f5c542';ctx.fillText('საწყობი',36,608);
+ if(sk>0)bub(46,418,'ყუთი ტომარაშია! 🎅🎁');
+ }
+ ctx.fillStyle='#5d3b1c';ctx.fillRect(0,440,22,148);ctx.fillStyle='#f5c542';ctx.fillRect(0,420,64,18);ctx.fillStyle='#4a2c17';ctx.font='700 11px '+FONT;ctx.textAlign='center';ctx.fillText('⬅ საწყობი',32,433);ell(16,520,2.5,2.5,'#f5c542');
+ santa(352,556,1.25);
+ const g2=st==='give'||st==='done',k=g2?Math.min(1,c/.8):0;
+ ctx.save();ctx.translate(wx,0);ctx.scale(face,1);ctx.translate(-wx,0);elf(wx,588,1.25,'#2f9e44',wph,g2?'idle':mv?'walk':'hold');if(carry){ctx.fillStyle='#3b82c4';ctx.fillRect(wx+2,520,34,26);ctx.fillStyle='#2f6fa8';ctx.fillRect(wx,516,38,8);ctx.fillStyle='#f5c542';ctx.fillRect(wx+17,516,6,30)}ctx.restore();
+ txt('🎁 '+gifts+'/5',48,112,17);
+ if(near>=0&&near<5&&!tk){ctx.font='22px sans-serif';ctx.textAlign='center';ctx.fillText('👇',WE[near],(near<3?430:402)+Math.sin(t*6)*3)}
+ if(tk){
+  if(tk.ph===0)bub(wx,452,'დახმარება გინდა?');
+  if(tk.ph===1)bub(WE[tk.i],392,TK[tk.i].ask);
+  if(tk.ph===3)bub(WE[tk.i],392,TK[tk.i].end);
+  if(tk.ph===2||tk.ph===4||tk.ph===5){const S=TK[tk.i].st[tk.s],p=Math.min(1,tk.n/S.it.length);
+   if(tk.ph===5){const vg=ctx.createRadialGradient(200,300,110,200,300,430);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.8)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H)}
+   txt(tk.ph===2?'✋ ახლა შენ სცადე!':'👀 ელფის თვალით ნახე, როგორ კეთდება!',W/2,92,14);
+   ctx.fillStyle='#0b1535ee';ctx.beginPath();ctx.roundRect(40,108,320,336,18);ctx.fill();ctx.strokeStyle='#f5c542';ctx.lineWidth=2;ctx.stroke();
+   ctx.font='700 16px '+FONT;ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(S.lb,200,138);
+   toy2(tk.i,tk.s,200,218-tk.p*6,1,p);
+   ctx.fillStyle='#ffffff30';ctx.beginPath();ctx.roundRect(70,284,260,10,5);ctx.fill();
+   ctx.fillStyle='#4dff88';ctx.beginPath();ctx.roundRect(70,284,Math.max(10,260*p),10,5);ctx.fill();
+   ctx.font='700 13px '+FONT;ctx.fillStyle='#fff';ctx.fillText(tk.ph===4?'✔ მზადაა! ახლა შემდეგი ნაბიჯი...':tk.ph===5?'უყურე და დაიმახსოვრე! 🧠':S.tip,200,428);
+   if(tk.ph===2||tk.ph===5)S.sh.forEach((o,k)=>{const x=52+(k%3)*100,y=304+Math.floor(k/3)*52,u=tk.dn[k],bd=tk.bad===k&&tk.bt>0,sx=bd?Math.sin(tk.bt*60)*4:0;
+    ctx.fillStyle=u?'#2e7d4f':bd?'#b3202f':'#fff';ctx.beginPath();ctx.roundRect(x+sx,y,96,44,10);ctx.fill();
+    ctx.fillStyle=u||bd?'#fff':'#4a2c17';ctx.font='700 12px '+FONT;ctx.fillText(S.it[o],x+48+sx,y+27)});
+   if(tk.ph===5&&tk.n<S.it.length){const k=S.sh.indexOf(tk.n);ctx.font='30px sans-serif';ctx.fillText('👆',52+(k%3)*100+66,304+Math.floor(k/3)*52+46+Math.sin(t*8)*3)}}}
+ if(g2){const hx=wx+8+(322-wx-8)*k,hy=545+(501-545)*k-Math.sin(k*3.14)*22;env(hx,hy,18,13,k*.5);env(hx+4,hy+3,18,13,-k*.3)}
+ if(g2&&c>.9){ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(150,350,230,44,14);ctx.fill();ctx.beginPath();ctx.moveTo(330,394);ctx.lineTo(352,420);ctx.lineTo(350,394);ctx.fill();
+  ctx.fillStyle='#4a2c17';ctx.font='700 15px '+FONT;ctx.textAlign='center';ctx.fillText('ჰო-ჰო-ჰო! წერილი მივიღე!',265,378)}
+ if(st==='inside'&&carry&&near<0&&!tk)txt('📦 ყუთი საწყობში წაიღე! ⬅',W/2,614,16);
+ if(st==='inside'&&wx<130&&near<0&&!tk&&!carry){txt('დაეხმარე ელფებს და მიდი სანტასთან!',W/2,614,16);txt('შეეხე ეკრანს ან დააჭირე ისრებს ⬅ ➡',W/2,636,14)}
+ if(st==='inside'&&c<.6){ctx.fillStyle='rgba(0,0,0,'+(1-c/.6)+')';ctx.fillRect(0,0,W,H)}
+}
+const WE=[76,184,284,128,232],TKold=[{nm:'დათუნია 🧸',need:8,ask:'კი! დამეხმარე დათუნია დავამზადო! 🧸'},{nm:'სათამაშო მატარებელი 🚂',need:10,ask:'კი! მატარებელი უნდა ავაწყოთ! 🚂'},{nm:'საჩუქრის შეფუთვა 🎁',need:12,ask:'კი! საჩუქარი უნდა შევფუთოთ! 🎁'}];
+function bub(cx,by,s){ctx.font='700 13px '+FONT;const w=ctx.measureText(s).width+24,x=Math.max(8,Math.min(W-8-w,cx-w/2));
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(x,by,w,30,12);ctx.fill();
+ ctx.beginPath();ctx.moveTo(cx-6,by+29);ctx.lineTo(cx,by+40);ctx.lineTo(cx+6,by+29);ctx.fill();
+ ctx.fillStyle='#4a2c17';ctx.textAlign='center';ctx.fillText(s,x+w/2,by+20)}
+function toy(i,x,y,s,p){ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+ if(i===0){const c='#a8743d';
+  if(p>.1)ell(0,10,22,24,c);if(p>.3)ell(0,-22,17,16,c);if(p>.5){ell(-14,-34,6,6,c);ell(14,-34,6,6,c)}
+  if(p>.7){ell(-26,6,7,13,c);ell(26,6,7,13,c)}
+  if(p>.9){ell(0,14,12,13,'#e8c9a0');ell(-6,-24,2.2,2.2,'#222');ell(6,-24,2.2,2.2,'#222');ell(0,-17,4,3,'#2b1a0e')}}
+ if(i===1){
+  if(p>.1){ell(-26,24,9,9,'#222');ell(0,24,9,9,'#222');ell(26,24,9,9,'#222')}
+  if(p>.3){ctx.fillStyle='#d92b3a';ctx.fillRect(-40,-4,70,24)}
+  if(p>.5){ctx.fillStyle='#3b82c4';ctx.fillRect(10,-30,26,50)}
+  if(p>.7){ctx.fillStyle='#f5c542';ctx.fillRect(-34,-14,14,12);ctx.fillRect(-14,-14,14,12)}
+  if(p>.9){ell(-30+Math.sin(t*3)*3,-30,8,6,'#ffffffaa');ell(-24,-46,10,7,'#ffffff66')}}
+ if(i===2){
+  if(p>.1){ctx.fillStyle='#3b82c4';ctx.fillRect(-34,-4,68,40)}
+  if(p>.4){ctx.fillStyle='#2f6fa8';ctx.fillRect(-38,-16,76,16)}
+  if(p>.6){ctx.fillStyle='#f5c542';ctx.fillRect(-5,-16,10,52)}
+  if(p>.8){ctx.fillStyle='#f5c542';ctx.beginPath();ctx.ellipse(-12,-24,12,8,-.4,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(12,-24,12,8,.4,0,7);ctx.fill()}}
+ ctx.restore()}
+/*const TK=[
+ {ask:'კი! დამეხმარე დათუნია დავამზადო! 🧸',end:'მადლობა! შენ საუკეთესო ელფი ხარ! 🌟',st:[{need:8,lb:'დავამზადოთ დათუნია 🧸',tip:'შეეხე ეკრანს სწრაფად! 👆'}]},
+ {ask:'კი! ნამცხვარი უნდა გამოვაცხოთ! 🎂',end:'მადლობა! რა გემრიელი ნამცხვარია! 🍰',st:[{need:8,lb:'გამოვაცხოთ ნამცხვარი 🔥',tip:'შეეხე ეკრანს, ცომი ცხვება! 👆'},{need:9,lb:'მოვრთოთ ნამცხვარი კრემით 🎂',tip:'შეეხე ეკრანს, კრემი ემატება! 👆'}]},
+ {ask:'კი! სათამაშო ყუთში უნდა ჩავდო! 📦',end:'მადლობა! ახლა ყუთი საწყობში წაიღე! 📦',st:[{need:6,lb:'ჩავდოთ სათამაშო ყუთში 🧸',tip:'შეეხე ეკრანს, სათამაშო ეშვება! 👆'},{need:6,lb:'დავკეტოთ ყუთი 🔒',tip:'შეეხე ეკრანს, თავსახური იკეტება! 👆'}]}];
+*/function toy2(i,st,x,y,s,p){
+ if(i===0||i>2)return toy(i>2?i-2:0,x,y,s,p);
+ ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+ if(i===1&&st===0){
+  ctx.fillStyle='#555';ctx.fillRect(-56,-52,112,98);ctx.fillStyle='#2a1a10';ctx.fillRect(-44,-36,88,66);
+  ctx.fillStyle='rgba(255,140,40,'+(.25+.5*p)+')';ctx.fillRect(-44,-36,88,66);
+  ctx.fillStyle='#999';ctx.fillRect(-34,8,68,16);
+  const h=34*p;ctx.fillStyle='#e8b86a';ctx.fillRect(-30,8-h,60,h);
+  if(p>.8){ctx.fillStyle='#c98f3f';ctx.fillRect(-30,8-h,60,6)}
+  ell(-16+Math.sin(t*4)*4,-60-p*8,7,5,'#ffffff55');ell(14+Math.sin(t*3)*4,-66-p*8,8,5,'#ffffff44')}
+ if(i===1&&st===1){
+  ctx.fillStyle='#fff';ctx.fillRect(-52,30,104,6);ctx.fillStyle='#e8b86a';ctx.fillRect(-40,-4,80,34);ctx.fillStyle='#c98f3f';ctx.fillRect(-40,-4,80,5);
+  const n=Math.floor(p*9);for(let k=0;k<n;k++){ell(-40+k*10,-5,7,6,'#fff');if(k%2)ctx.fillRect(-42+k*10,-5,4,10)}
+  if(p>.9)[-24,0,24].forEach(cx=>ell(cx,-14,5,5,'#d92b3a'))}
+ if(i===2){
+  toy(0,0,st?0:-70+p*70,.5,1);
+  ctx.fillStyle='#3b82c4';ctx.fillRect(-40,0,80,46);ctx.fillStyle='#2f6fa8';ctx.fillRect(-44,-6,88,8);
+  if(st){const ly=-70+p*64;ctx.fillRect(-44,ly,88,14);ctx.fillStyle='#f5c542';ctx.fillRect(-5,ly,10,14);if(p>.8)ctx.fillRect(-5,0,10,46);if(p>.95){ell(-10,ly-5,9,6,'#f5c542');ell(10,ly-5,9,6,'#f5c542')}}}
+ ctx.restore()}
+const TP='შეეხე ბარათებს სწორი რიგით! 👆';
+const TK=[
+ {ask:'კი! დათუნია უნდა ავაწყოთ! 🧸',end:'მადლობა! შენ საუკეთესო ელფი ხარ! 🌟',st:[{lb:'ავაწყოთ დათუნია 🧸',tip:TP,it:['🐻 სხეული','🙂 თავი','👂 ყურები','🤲 ხელები','😊 სახე'],sh:[2,4,0,3,1]}]},
+ {ask:'კი! ნამცხვარი უნდა გამოვაცხოთ! 🎂',end:'მადლობა! რა გემრიელი ნამცხვარია! 🍰',st:[{lb:'გამოვაცხოთ ნამცხვარი 🔥',tip:TP,it:['🥚 კვერცხი','🥛 რძე','🌾 ფქანილი','🔥 ღუმელი'],sh:[3,1,0,2]},{lb:'მოვრთოთ კრემით 🎂',tip:TP,it:['🥛 კრემი','🪄 გაასწორე','🍒 ალუბალი'],sh:[2,0,1]}]},
+ {ask:'კი! სათამაშო ყუთში უნდა ჩავდო! 📦',end:'მადლობა! ახლა ყუთი საწყობში წაიღე! 📦',st:[{lb:'ჩავდოთ სათამაშო ყუთში 🧸',tip:TP,it:['🧻 ქაღალდი','🧸 სათამაშო','📝 ბარათი'],sh:[1,2,0]},{lb:'დავკეტოთ ყუთი 🔒',tip:TP,it:['📦 თავსახური','🎀 ლენტი'],sh:[1,0]}]},
+ {ask:'კი! მატარებელი უნდა ავაწყოთ! 🚂',end:'მადლობა! ჩუ-ჩუ! 🚂',st:[{lb:'ავაწყოთ მატარებელი 🚂',tip:TP,it:['🛞 ბორბლები','🚂 ვაგონი','🏠 კაბინა','🪟 ფანჯრები','☁️ კვამლი'],sh:[3,0,4,1,2]}]},
+ {ask:'კი! საჩუქარი უნდა შევფუთოთ! 🎁',end:'მადლობა! რა ლამაზია! 🎁',st:[{lb:'შევფუთოთ საჩუქარი 🎁',tip:TP,it:['📦 ყუთი','🧢 თავსახური','🎀 ლენტი','🎁 ბანთი'],sh:[2,0,3,1]}]}];
+function wroom(c){
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#3d4a63');g.addColorStop(1,'#232a3b');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#f5c542';ctx.fillRect(110,40,180,30);ctx.fillStyle='#4a2c17';ctx.font='700 17px '+FONT;ctx.textAlign='center';ctx.fillText('საწყობი',200,62);
+ for(let r=0;r<3;r++){const sy=150+r*105;ctx.fillStyle='#6b4423';ctx.fillRect(130,sy+50,250,8);
+  for(let k=0;k<5;k++){ctx.fillStyle=['#3b82c4','#d92b3a','#2f9e44','#9b59b6','#e67e22'][(k+r*2)%5];ctx.fillRect(138+k*48,sy+14,38,36);ctx.fillStyle='#f5c542';ctx.fillRect(154+k*48,sy+14,6,36)}}
+ ctx.fillStyle='#2a2f3d';ctx.fillRect(0,470,W,H-470);
+ ctx.fillStyle='#5d3b1c';ctx.fillRect(378,440,22,148);ctx.fillStyle='#f5c542';ctx.fillRect(336,420,64,18);ctx.fillStyle='#4a2c17';ctx.font='700 11px '+FONT;ctx.fillText('სახელოსნო ➡',368,433);
+ if(sk>0){const by=380+(1-sk/1.2)*130;ctx.fillStyle='#3b82c4';ctx.fillRect(56,by,28,24);ctx.fillStyle='#f5c542';ctx.fillRect(68,by,4,24)}
+ ell(70,556,36,40,'#c0392b');ell(70,520,22,9,'#a82e22');ctx.fillStyle='#f5c542';ctx.fillRect(54,516,32,8);
+ ctx.font='28px sans-serif';ctx.fillText('⭐',70,568);ctx.font='700 12px '+FONT;ctx.fillStyle='#f5c542';ctx.fillText('სანტას ტომარა',70,498);
+ ctx.save();ctx.translate(wx,0);ctx.scale(face,1);ctx.translate(-wx,0);elf(wx,588,1.25,'#2f9e44',wph,mv?'walk':'hold');
+ if(carry){ctx.fillStyle='#3b82c4';ctx.fillRect(wx+2,520,34,26);ctx.fillStyle='#2f6fa8';ctx.fillRect(wx,516,38,8);ctx.fillStyle='#f5c542';ctx.fillRect(wx+17,516,6,30)}ctx.restore();
+ txt('🎁 '+gifts+'/5',48,112,17);
+ if(sk>0)bub(70,430,'ყუთი ტომარაშია! 🎅🎁');
+ else if(near<0)txt(carry?'📦 ყუთი ტომარაში ჩადე! ⬅':'➡ ელფებთან დაბრუნდი',W/2,614,16);
+}
+let lang='ka',vib=1,mOn=1,mi=0,AC=null,mg=null,cur=null,mTimer=0;
+const EN=[['წერილი სანტას','Letter to Santa'],['დაწერე, რა გინდა ამ შობას, და გაუგზავნე წერილი ჩრდილოეთ პოლუსზე!','Write what you want for Christmas and send your letter to the North Pole!'],['დვირფასო სანტა,','Dear Santa,'],['ჩემი სახელია','My name is'],['მინდა, საჩუქრად მივიღო','For Christmas I would like'],['გაუგზავნე სანტას','Send to Santa'],['ჩაწერე სახელი და რა გინდა, მერე გააგზავნე.','Write your name and wish first.'],['ახალი წერილი','New letter'],['📦 ჩადე ტომარაში','📦 Put in the sack'],['დახმარება გინდა?','Need help?'],['ოუ! შეჯახება','Oops! Crash'],['სანტას ქარხანამდე ჯერ კიდევ ','Still '],[' კმ დაგრჩა. სცადე თავიდან!',' km to Santa’s factory. Try again!'],['კიდევ ერთხელ ფრენა','Fly again'],['კიდევ ერთხელ','Try again'],['გილოცავ, ','Congratulations, '],['შენი წერილი წარმატებით მივიდა სანტასთან! ელფი მადლობას გიხდის, რომ დაეხმარე წერილის მიტანაში.','Your letter reached Santa! The elf thanks you for helping deliver it.'],['სანტას ქარხანამდე დარჩა: ','To Santa’s factory: '],[' კმ',' km'],['სანტას ქარხანაში ხარ!','You’re at Santa’s factory!'],['სანტას ქარხანა','Santa’s Factory'],['წერილი გაფრინდა!','Your letter is flying!'],['ელფს ასაფრენად შეეხე ეკრანს ან Space-ს','Tap the screen or press Space to fly'],['შეეხე!','Tap!'],['სანტას სახელოსნო','Santa’s Workshop'],['⬅ საწყობი','⬅ Warehouse'],['სახელოსნო ➡','Workshop ➡'],['საწყობი','Warehouse'],['სანტას ტომარა','Santa’s sack'],['ჰო-ჰო-ჰო! წერილი მივიღე!','Ho-ho-ho! I got the letter!'],['ყუთი ტომარაშია!','The box is in the sack!'],['დაეხმარე ელფებს და მიდი სანტასთან!','Help the elves, then go to Santa!'],['შეეხე ეკრანს ან დააჭირე ისრებს','Tap the screen or use the arrows'],['ყუთი საწყობში წაიღე!','Take the box to the warehouse!'],['ყუთი ტომარაში ჩადე!','Put the box in the sack!'],['ელფებთან დაბრუნდი','Go back to the elves'],['🌐 ენა','🌐 Language'],['📳 ვიბრაცია','📳 Vibration'],['🎵 მუსიკა','🎵 Music'],['ჩართულია','On'],['გამორთულია','Off'],['👀 ელფის თვალით ნახე, როგორ კეთდება!','👀 Watch through the elf’s eyes!'],['✋ ახლა შენ სცადე!','✋ Now you try!'],['უყურე და დაიმახსოვრე!','Watch and remember!'],['✔ მზადაა! ახლა შემდეგი ნაბიჯი...','✔ Done! Next step...'],['შეეხე ბარათებს სწორი რიგით!','Tap the cards in the right order!'],
+['კი! დათუნია უნდა ავაწყოთ!','Yes! We must build a teddy!'],['მადლობა! შენ საუკეთესო ელფი ხარ!','Thanks! You’re the best elf!'],['ავაწყოთ დათუნია','Build the teddy'],
+['კი! ნამცხვარი უნდა გამოვაცხოთ!','Yes! We must bake a cake!'],['მადლობა! რა გემრიელი ნამცხვარია!','Thanks! What a yummy cake!'],['გამოვაცხოთ ნამცხვარი','Bake the cake'],['მოვრთოთ კრემით','Decorate with cream'],
+['კი! სათამაშო ყუთში უნდა ჩავდო!','Yes! I must pack a toy in a box!'],['მადლობა! ახლა ყუთი საწყობში წაიღე!','Thanks! Now take the box to the warehouse!'],['ჩავდოთ სათამაშო ყუთში','Put the toy in the box'],['დავკეტოთ ყუთი','Close the box'],
+['კი! მატარებელი უნდა ავაწყოთ!','Yes! We must build a train!'],['მადლობა! ჩუ-ჩუ!','Thanks! Choo-choo!'],['ავაწყოთ მატარებელი','Build the train'],
+['კი! საჩუქარი უნდა შევფუთოთ!','Yes! We must wrap a gift!'],['მადლობა! რა ლამაზია!','Thanks! So pretty!'],['შევფუთოთ საჩუქარი','Wrap the gift'],
+['🐻 სხეული','🐻 Body'],['🙂 თავი','🙂 Head'],['👂 ყურები','👂 Ears'],['🤲 ხელები','🤲 Arms'],['😊 სახე','😊 Face'],['🥚 კვერცხი','🥚 Egg'],['🥛 რძე','🥛 Milk'],['🌾 ფქანილი','🌾 Flour'],['🔥 ღუმელი','🔥 Oven'],['🥛 კრემი','🥛 Cream'],['🪄 გაასწორე','🪄 Smooth'],['🍒 ალუბალი','🍒 Cherry'],['🧻 ქაღალდი','🧻 Paper'],['🧸 სათამაშო','🧸 Toy'],['📝 ბარათი','📝 Card'],['📦 თავსახური','📦 Lid'],['🧢 თავსახური','🧢 Lid'],['🎀 ლენტი','🎀 Ribbon'],['🛞 ბორბლები','🛞 Wheels'],['🚂 ვაგონი','🚂 Wagon'],['🏠 კაბინა','🏠 Cab'],['🪟 ფანჯრები','🪟 Windows'],['☁️ კვამლი','☁️ Smoke'],['📦 ყუთი','📦 Box'],['🎁 ბანთი','🎁 Bow']
+].sort((a,b)=>b[0].length-a[0].length);
+function tr(s){if(lang!=='en'||typeof s!=='string')return s;for(const[k,v]of EN)if(s.includes(k))s=s.split(k).join(v);return s}
+const _f=ctx.fillText.bind(ctx),_s=ctx.strokeText.bind(ctx),_m=ctx.measureText.bind(ctx);
+ctx.fillText=(s,...a)=>_f(tr(s),...a);ctx.strokeText=(s,...a)=>_s(tr(s),...a);ctx.measureText=s=>_m(tr(s));
+function vb(p){if(vib&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}
+const TR=[
+ {ka:'ჯინგლ ბელსი',en:'Jingle Bells',bpm:150,w:'triangle',s:'E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 E4:1 D4:1 D4:1 E4:1 D4:2 G4:2 R:2'},
+ {ka:'გისურვებთ ბედნიერ შობას',en:'We Wish You a Merry Christmas',bpm:150,w:'triangle',s:'D4:1 G4:1 G4:.5 A4:.5 G4:.5 F#4:.5 E4:1 E4:1 E4:1 A4:1 A4:.5 B4:.5 A4:.5 G4:.5 F#4:1 D4:1 D4:1 B4:1 B4:.5 C5:.5 B4:.5 A4:.5 G4:1 E4:1 D4:.5 D4:.5 E4:1 A4:1 F#4:1 G4:3 R:2'},
+ {ka:'ფიფქების ცეკვა (ორიგინალი)',en:'Snowflake Dance (original)',bpm:130,w:'sine',s:'E5:1 G5:1 C6:1 B5:1 G5:1 E5:1 D5:1 F5:1 A5:1 G5:1 E5:1 C5:1 E5:1 G5:1 C6:1 D6:1 C6:1 G5:1 A5:2 G5:2 R:2'},
+ {ka:'ელფების მარში (ორიგინალი)',en:'Elf March (original)',bpm:160,w:'triangle',s:'C4:.5 E4:.5 G4:.5 E4:.5 C5:1 G4:1 A4:.5 C5:.5 A4:.5 F4:.5 G4:2 C4:.5 E4:.5 G4:.5 C5:.5 E5:1 C5:1 D5:.5 B4:.5 G4:.5 B4:.5 C5:2 R:1'},
+ {ka:'ზამთრის ღამე (ორიგინალი)',en:'Winter Night (original)',bpm:90,w:'sine',s:'G4:2 C5:2 B4:1 A4:1 G4:2 E4:2 F4:2 A4:2 G4:4 R:1 D5:2 C5:2 B4:1 A4:1 G4:2 E4:2 C4:2 D4:2 C4:4 R:2'}];
+const nf=n=>{const m=/^([A-G])([#b]?)(\d)$/.exec(n),b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,(b+12*(+m[3]-4)-9)/12)};
+function stopMusic(){clearTimeout(mTimer);if(cur){cur.gain.value=0;cur.disconnect();cur=null}}
+function startMusic(){
+ if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();mg=AC.createGain();mg.gain.value=.16;mg.connect(AC.destination)}
+ AC.resume();stopMusic();if(!mOn)return;
+ const T=TR[mi],spb=60/T.bpm;let tt=AC.currentTime+.08;cur=AC.createGain();cur.connect(mg);
+ T.s.split(' ').forEach(n=>{const[nm,b]=n.split(':'),d=+b*spb;
+  if(nm!=='R'){const o=AC.createOscillator(),g=AC.createGain();o.type=T.w;o.frequency.value=nf(nm);
+   g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(.9,tt+.015);g.gain.exponentialRampToValueAtTime(.001,tt+d*.92);
+   o.connect(g);g.connect(cur);o.start(tt);o.stop(tt+d)}
+  tt+=d});
+ mTimer=setTimeout(startMusic,(tt-AC.currentTime)*1000)}
+function refreshSet(){
+ $('#vb').textContent=tr(vib?'ჩართულია':'გამორთულია');$('#mt').textContent=tr(mOn?'ჩართულია':'გამორთულია');
+ $('#tn').textContent=TR[mi][lang];
+ document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+ $('#vb').classList.toggle('on',!!vib);$('#mt').classList.toggle('on',!!mOn)}
+function applyLang(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll('h1,.sub,#card h2,#card label,#card .btn,#again,#ovT,#ovP,#go,#sp [data-t]').forEach(e=>{if(!e.dataset.k)e.dataset.k=e.textContent;e.textContent=tr(e.dataset.k)});
+ refreshSet()}
+$('#mn').onclick=()=>{const s=$('#sp');s.hidden=!s.hidden;$('#mn').setAttribute('aria-expanded',String(!s.hidden))};
+$('#sp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.l){lang=b.dataset.l;applyLang()}
+ else if(b.id==='vb'){vib=vib?0:1;vb(40)}
+ else if(b.id==='mt'){mOn=mOn?0:1;mOn?startMusic():stopMusic()}
+ else if(b.id==='mp'||b.id==='mx'){mi=(mi+(b.id==='mx'?1:TR.length-1))%TR.length;if(mOn)startMusic()}
+ refreshSet()});
+refreshSet();
+function draw(){
+ ctx.setTransform(2,0,0,2,0,0);
+ if(st==='inside'||st==='give'||st==='done'){room(cs);return}
+ let g=ctx.createLinearGradient(0,0,0,GY);g.addColorStop(0,'#0a1233');g.addColorStop(1,'#34519a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ stars.forEach(s=>{ctx.fillStyle='rgba(255,255,255,'+(.5+.5*Math.sin(t*2+s.p))+')';ctx.fillRect(s.x,s.y,s.r,s.r)});
+ g=ctx.createRadialGradient(320,95,10,320,95,70);g.addColorStop(0,'#fff6d0aa');g.addColorStop(1,'#fff6d000');ctx.fillStyle=g;ctx.fillRect(250,25,140,140);
+ ell(320,95,25,25,'#fff3c4');
+ [['#1d3366',.15,70,22],['#28467f',.3,45,16]].forEach(([c,sp,base,amp])=>{
+  ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(0,GY);
+  for(let x=0;x<=W;x+=10)ctx.lineTo(x,GY-base+Math.sin((x+off*sp)/55)*amp);
+  ctx.lineTo(W,GY);ctx.fill()});
+ pipes.forEach(p=>{pipe(p.x,0,p.gy-GAP/2,p.gy-GAP/2-16);pipe(p.x,p.gy+GAP/2,GY,p.gy+GAP/2)});
+ factory(420+(GOAL-1)*SP+300-off);
+ ctx.fillStyle='#eef4ff';ctx.fillRect(0,GY,W,H-GY);
+ ctx.fillStyle='#cfdcf5';for(let i=0;i<11;i++)ctx.fillRect(((i*40-off)%440+440)%440-30,GY+16,22,4);
+ team(PX,y,Math.max(-.35,Math.min(.55,vy/800)),st==='win'&&cs>1.2);
+ if(st==='win'&&cs>1.2){const k=Math.min(1,(cs-1.2)/2.4);elf(PX-24+(300-PX+24)*k,GY+9,.95,'#2f9e44',cs*12,'walk')}
+ ctx.fillStyle='#fff';flakes.forEach(f=>{f.y+=f.s*.016;f.x+=Math.sin(t+f.d)*.3;if(f.y>H){f.y=-4;f.x=Math.random()*W}
+  ctx.globalAlpha=.8;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill()});ctx.globalAlpha=1;
+ hud();
+ if(st==='win'&&cs>3.6){ctx.fillStyle='rgba(0,0,0,'+Math.min(1,(cs-3.6)/.8)+')';ctx.fillRect(0,0,W,H)}
+ if(st==='ready'&&$('#ov').hidden){
+  if(autoAt){txt(name,W/2,H/2+70,26);txt('წერილი გაფრინდა! 🎉',W/2,H/2+106,24);txt('ელფის ასაწევად შეეხე ეკრანს ან Space-ს',W/2,H/2+142,16)}
+  else txt('შეეხე! 👆',W/2,H/2+90,30)}
+}
+</script>
+</body>
+</html>
